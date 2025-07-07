@@ -38,16 +38,16 @@ print("Torch CUDA available:", torch.cuda.is_available())
 
 
 
-dir_list = ["NYU"] #, "NeuroIMAGE"]
+dir_list = ["NeuroIMAGE"] #, "NeuroIMAGE"]
 
 
 def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     # 1) Ruta padre donde tienes las carpetas part1…part4
    
-    base_dir = r"raw_data/{}_preproc_part*".format(dir_name)
+    base_dir = r"raw_data/{}_preproc*".format(dir_name)
 
     # 2) Carga y filtra tu CSV fenotípico de NYU
-    pheno_csv = r"raw_data/{}_preproc_part1/{}/{}_phenotypic.csv"\
+    pheno_csv = r"raw_data/{}_preproc/{}/{}_phenotypic.csv"\
     .format(dir_name, dir_name, dir_name)
     df_pheno  = pd.read_csv(pheno_csv)
     df_pheno  = df_pheno[["ScanDir ID", "DX", "QC_Rest_1"]]
@@ -56,7 +56,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     # 3) Busca recursivamente todos los NIfTI de resting state
     #    Aquí buscamos cualquier carpeta part*, luego subcarpeta NYU, luego carpetas de sujeto
     nii_paths = glob.glob(
-        os.path.join(base_dir, "NYU", "*", "snw*session_1_rest_1.nii.gz"),
+        os.path.join(base_dir, dir_name, "*", "snw*session_1_rest_1.nii.gz"),
         recursive=True
     )
 
@@ -83,7 +83,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
 
     # In[ ]:
 
-
+    
     records = []
     for p in nii_paths:
         subj = os.path.basename(os.path.dirname(p))
@@ -115,6 +115,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
 
 
     df_samples = pd.DataFrame(records)
+    
     df_samples["label"] = (df_samples["label_raw"] > 0).astype(int)
     df_samples.drop(columns="label_raw", inplace=True)
 
@@ -292,7 +293,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
 
     # In[ ]:
 
-
+    
     train_ts_list[0]
 
 
@@ -304,7 +305,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     # Aplanamos cada serie de (18, 172) → (3096,)
     train_data = [ts.flatten() for ts in train_ts_list]
     val_data   = [ts.flatten() for ts in val_ts_list]
-
+    
     # Agregamos la columna de la etiqueta
     train_rows = [np.append(ts, label) for ts, label in zip(train_data, train_labels)]
     val_rows   = [np.append(ts, label) for ts, label in zip(val_data, val_labels)]
@@ -313,7 +314,9 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     df_train = pd.DataFrame(train_rows)
     df_val   = pd.DataFrame(val_rows)
 
-    column_names = [f"col_{i}" for i in range(18 * 172)] + ["label"]
+    column_names = [f"col_{i}" for i in range(train_ts_list[0].shape[0] * train_ts_list[0].shape[1])] + ["label"]
+
+
     df_train.columns = column_names
     df_val.columns   = column_names
 
