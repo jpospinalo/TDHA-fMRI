@@ -38,8 +38,20 @@ print("Torch CUDA available:", torch.cuda.is_available())
 
 
 
-dir_list = ["NeuroIMAGE"] #, "NeuroIMAGE"]
+dir_list = ["Peking"] #, "NeuroIMAGE"]
 
+def search_files(base_dir, dir_name, file_name):
+    # Loop through all directories and subdirectories
+    for root, dirs, files in os.walk(base_dir):
+        # Check if dir_name is part of the directory path
+         if dir_name.lower() in root.lower():  # case-insensitive search
+            for file in files:
+                if file_name in file:
+                    file_path = os.path.join(root, file)
+        
+                    return file_path
+              
+    return None            
 
 def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     # 1) Ruta padre donde tienes las carpetas part1…part4
@@ -47,12 +59,15 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     base_dir = r"raw_data/{}_preproc*".format(dir_name)
 
     # 2) Carga y filtra tu CSV fenotípico de NYU
-    pheno_csv = r"raw_data/{}_preproc/{}/{}_phenotypic.csv"\
-    .format(dir_name, dir_name, dir_name)
+   
+    
+    pheno_csv = search_files(parent_dir,dir_name, "phenotypic")
+
+
     df_pheno  = pd.read_csv(pheno_csv)
     df_pheno  = df_pheno[["ScanDir ID", "DX", "QC_Rest_1"]]
     df_pheno  = df_pheno[df_pheno["QC_Rest_1"] == 1]  # solo QC=1
-
+  
     # 3) Busca recursivamente todos los NIfTI de resting state
     #    Aquí buscamos cualquier carpeta part*, luego subcarpeta NYU, luego carpetas de sujeto
     nii_paths = glob.glob(
@@ -302,7 +317,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
 
 
 
-    # Aplanamos cada serie de (18, 172) → (3096,)
+    # Aplanamos cada serie de (X, Y) → (X * Y,)
     train_data = [ts.flatten() for ts in train_ts_list]
     val_data   = [ts.flatten() for ts in val_ts_list]
     
@@ -313,7 +328,7 @@ def extract_from_dir(dir_name, parent_dir='raw_data', output_dir="data"):
     # Creamos los DataFrames
     df_train = pd.DataFrame(train_rows)
     df_val   = pd.DataFrame(val_rows)
-
+    
     column_names = [f"col_{i}" for i in range(train_ts_list[0].shape[0] * train_ts_list[0].shape[1])] + ["label"]
 
 
