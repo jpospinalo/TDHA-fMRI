@@ -102,6 +102,18 @@ class PreloadedTimeseriesDataset(Dataset):
 
 
 def search_files(base_dir, dir_name, file_name, single_phenotype_file=True):
+    """
+    Recursively searches for files matching 'file_name' within directories containing 'dir_name' under 'base_dir'.
+    
+    Args:
+        base_dir (str): The root directory to start searching from.
+        dir_name (str): The directory name to look for (case-insensitive).
+        file_name (str): The file name to match.
+        single_phenotype_file (bool): If True, returns after finding the first match.
+    
+    Returns:
+        list: List of matching file paths.
+    """
     # Loop through all directories and subdirectories
     phenotypic_csv_list = []
     for root, dirs, files in os.walk(base_dir):
@@ -125,12 +137,25 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
                      single_phenotype_file=True, 
                      atlas_path = "output_rois/18/mis18_rois_multilabel.nii.gz",
                      rois_names_path  =  "output_rois/18/mis18_rois_names.txt"):
-    # 1) Ruta padre donde tienes las carpetas part1…part4
+    
+    """
+    Extracts BOLD time series from rs-fMRI NIfTI files for subjects passing quality control, using a specified atlas, and saves the results and ROI names to disk.
+
+    Args:
+        dir_name (str): Name of the dataset directory to process.
+        parent_dir (str): Parent directory containing raw data.
+        output_dir (str): Directory to save output files.
+        single_phenotype_file (bool): If True, stops after finding the first phenotypic CSV file.
+        atlas_path (str): Path to the atlas NIfTI file.
+        rois_names_path (str): Path to the text file containing ROI names.
+
+    Returns:
+        None. Saves extracted time series and ROI names to disk.
+    """
    
     base_dir = r"raw_data/{}_preproc*".format(dir_name)
 
-    # 2) Carga y filtra tu CSV fenotípico de NYU
-   
+    
     
     pheno_csv_list = search_files(parent_dir,dir_name, "phenotypic", single_phenotype_file)
     print("Phenotypic CSV found:", pheno_csv_list)
@@ -201,9 +226,7 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
     # ## __Preparar Atlas__
     # 
-    # Se extrae la información de los 18 ROIs seleccionados
-
-
+    # Se extrae la información de los ROIs seleccionados
 
     
     # read rois_names_path txt
@@ -222,8 +245,6 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
     atlas_data_rs = atlas_rs.get_fdata().astype(int)
     print("Shape atlas remuestreado:", atlas_data_rs.shape)
-
-
 
 
     def zscore_per_roi(ts: np.ndarray) -> np.ndarray:
@@ -264,23 +285,22 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 print("Torch CUDA available:", torch.cuda.is_available())
 
 dir_list = [
-   # {
-   # "dir_name": "NYU",
-   # "single_phenotype_file": True,
-   # },
-   # {
-   # "dir_name": "NeuroIMAGE",
-   # "single_phenotype_file": True,
-   # },
-   # {
-   # "dir_name": "KKI",
-   # "single_phenotype_file": True,
-   # },
-   # {
-   # "dir_name": "OHSU",
-   # "single_phenotype_file": True,
-   # },
-    
+    {
+    "dir_name": "NYU",
+    "single_phenotype_file": True,
+    },
+    {
+    "dir_name": "NeuroIMAGE",
+    "single_phenotype_file": True,
+    },
+    {
+    "dir_name": "KKI",
+    "single_phenotype_file": True,
+    },
+    {
+    "dir_name": "OHSU",
+    "single_phenotype_file": True,
+    }, 
     {
     "dir_name": "Peking",
     "single_phenotype_file": False,
