@@ -60,7 +60,7 @@ class PreloadedTimeseriesDataset(Dataset):
                     if xs.size == 0: continue
                     roi_vals = vol4d[xs, ys, zs, :]        # (n_voxels, T)
                     ts[roi-1,:] = roi_vals.mean(axis=0)
-                self.ts_list.append(ts)                   # guardo sólo 18×T floats
+                self.ts_list.append(ts)                   # guardo sólo n_rois×T floats
 
             # 2) Construyo index_map de (sujeto, ventana)
             self.index_map = []
@@ -136,6 +136,7 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
                      output_dir="../data", 
                      single_phenotype_file=True, 
                      atlas_path = "output_rois/18/mis18_rois_multilabel.nii.gz",
+                     n_rois=18,
                      rois_names_path  =  "output_rois/18/mis18_rois_names.txt"):
     
     """
@@ -256,8 +257,11 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
     print("Preloading timeseries dataset...")
     ts_ds_samples = PreloadedTimeseriesDataset(
-        df_samples, atlas_data_rs,
-        n_rois=18, window_size=5, stride=5
+        df_samples, 
+        atlas_data_rs,
+        n_rois=n_rois, 
+        window_size=5, 
+        stride=5
     )
 
     ts_ds_samples_list  = ts_ds_samples.ts_list    # lista de arrays (18, T_i)
@@ -284,6 +288,7 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
 print("Torch CUDA available:", torch.cuda.is_available())
 
+
 dir_list = [
     {
     "dir_name": "NYU",
@@ -307,8 +312,14 @@ dir_list = [
     },
     ] 
 
-atlas_path = "output_rois/18/mis18_rois_multilabel.nii.gz"
-rois_names_path  =  "output_rois/18/mis18_rois_names.txt"
+
+n_rois = 39
+atlas_path = f"output_rois/{n_rois}/mis{n_rois}_rois_multilabel.nii.gz"
+rois_names_path  =  f"output_rois/{n_rois}/mis{n_rois}_rois_names.csv"
+output_dir = f"./data/{n_rois}-rois-dataset"
+
+if not os.path.exists(f"{output_dir}"):
+    os.makedirs(f"{output_dir}")
 
 for dataset in dir_list:
     print(10*"*")
@@ -317,6 +328,7 @@ for dataset in dir_list:
     extract_from_dir(dir_name=dataset["dir_name"], 
                      single_phenotype_file=dataset["single_phenotype_file"], # if you want to load multiple phenotypic CSVs, set single_phenotype_file to False
                      parent_dir='./raw_data', 
-                     output_dir="./data",
+                     output_dir=output_dir,
                      atlas_path=atlas_path,
+                     n_rois=n_rois,
                      rois_names_path=rois_names_path) 
