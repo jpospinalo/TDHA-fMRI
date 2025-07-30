@@ -13,7 +13,7 @@ n samples:
 
 -   https://fcon_1000.projects.nitrc.org/indi/adhd200/
 
-## FUENTES DE DATOS
+## DATOS PROCESADOS
 
 **FUENTE:** [NITRC](https://www.nitrc.org/frs/?group_id=383)  
 **DESCRIPCIÓN:** Señal BOLD extraída de ADHD200 preprocesados con Pipeline ATHENEA.
