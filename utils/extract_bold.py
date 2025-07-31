@@ -266,8 +266,10 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
     ts_ds_samples_list  = ts_ds_samples.ts_list    # lista de arrays (18, T_i)
     ts_ds_samples_labels   = ts_ds_samples.df["label"].astype(int).tolist()
-    
-    data = {"data": ts_ds_samples_list,
+    ts_ds_samples_id = [f"{dir_name}-{id}" for id in ts_ds_samples.df["ScanDir ID"].astype(int).tolist()]
+
+    data = {"id": ts_ds_samples_id,
+            "data": ts_ds_samples_list,
             "labels": ts_ds_samples_labels,
             "rois_names": rois_names}
     
@@ -288,7 +290,7 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
 print("Torch CUDA available:", torch.cuda.is_available())
 
-
+"""
 dir_list = [
     {
     "dir_name": "NYU",
@@ -311,9 +313,17 @@ dir_list = [
     "single_phenotype_file": False,
     },
     ] 
+"""
 
 
-n_rois = 39
+dir_list = [
+    {
+    "dir_name": "NYU",
+    "single_phenotype_file": True,
+    },
+]
+
+n_rois = 39 
 atlas_path = f"output_rois/{n_rois}/mis{n_rois}_rois_multilabel.nii.gz"
 rois_names_path  =  f"output_rois/{n_rois}/mis{n_rois}_rois_names.csv"
 output_dir = f"./data/{n_rois}-rois-dataset"
