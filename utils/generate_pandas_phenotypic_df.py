@@ -23,8 +23,8 @@ for file in csv_files:
     
     df = pd.concat([df, new_df], ignore_index=True)
 
-# Display the result
-#df.to_csv(os.path.join(output_folder_path, 'all_phenotypic_df.csv'), index=False)
+
+df.to_csv(os.path.join(output_folder_path, 'all_phenotypic_df.csv'), index=False)
 
 
 
