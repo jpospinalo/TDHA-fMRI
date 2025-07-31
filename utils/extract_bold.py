@@ -290,7 +290,7 @@ def extract_from_dir(dir_name, parent_dir='../raw_data',
 
 print("Torch CUDA available:", torch.cuda.is_available())
 
-"""
+
 dir_list = [
     {
     "dir_name": "NYU",
@@ -313,15 +313,9 @@ dir_list = [
     "single_phenotype_file": False,
     },
     ] 
-"""
 
 
-dir_list = [
-    {
-    "dir_name": "NYU",
-    "single_phenotype_file": True,
-    },
-]
+
 
 n_rois = 39 
 atlas_path = f"output_rois/{n_rois}/mis{n_rois}_rois_multilabel.nii.gz"
