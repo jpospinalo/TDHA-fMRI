@@ -317,7 +317,7 @@ dir_list = [
 
 
 
-n_rois = 39 
+n_rois = 18
 atlas_path = f"output_rois/{n_rois}/mis{n_rois}_rois_multilabel.nii.gz"
 rois_names_path  =  f"output_rois/{n_rois}/mis{n_rois}_rois_names.csv"
 output_dir = f"./data/{n_rois}-rois-dataset"
