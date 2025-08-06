@@ -5,7 +5,7 @@ import os
 
 
 # 1) Ruta de tu atlas original y carga
-base_dir = "./atlas"
+base_dir = "./data-extraction/atlas"
 out_put_dir = "output_rois"
 rois_names_file = "aal116NodeNames.csv"
 
@@ -36,10 +36,11 @@ def mask_rois(aal_data, labels):
 
     
 rois_18_labels = [1,2,3,4,5,6,29,30,31,32,67,68,71,72,73,74,77,78]
+rois_20_labels = [8, 76, 85, 59, 25, 36, 89, 103, 22, 63, 62, 21, 107, 97, 51, 108, 88, 47, 72, 99]
 rois_39_labels = [3, 4, 7, 8, 11, 12, 23, 24, 27, 28, 29, 30, 31, 32, 35, 36, 37, 38, 59, 60, 61, 62, 63, 64 ,65 ,66, 77, 78, 83, 84, 85, 86, 95, 96, 99, 100, 109, 110, 111]
 rois_116_labels = df_rois_names['id'].tolist()
 
-labels = rois_39_labels  # change to rois_18_labels 
+labels = rois_20_labels  # change to rois_18_labels 
 
 n_rois = len(labels)
 
