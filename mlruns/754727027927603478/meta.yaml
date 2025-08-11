@@ -1,0 +1,6 @@
+artifact_location: mlflow-artifacts:/754727027927603478
+creation_time: 1754929412612
+experiment_id: '754727027927603478'
+last_update_time: 1754929412612
+lifecycle_stage: active
+name: baseline-20-means-rois-by-site
