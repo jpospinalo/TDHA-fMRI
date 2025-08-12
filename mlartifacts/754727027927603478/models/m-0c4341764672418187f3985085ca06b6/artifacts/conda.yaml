@@ -1,0 +1,14 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.11.13
+- pip<=24.0
+- pip:
+  - mlflow==3.2.0
+  - cloudpickle==3.1.1
+  - numpy==2.3.1
+  - pandas==2.3.0
+  - psutil==7.0.0
+  - scikit-learn==1.6.1
+  - scipy==1.16.0
+name: mlflow-env

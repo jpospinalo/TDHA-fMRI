@@ -1,0 +1,22 @@
+digest: 1b7e7d2b
+name: dataset
+profile: '{"num_rows": 78, "num_elements": 1638}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Frontal_Mid_R", "required":
+  true}, {"type": "double", "name": "Olfactory_L", "required": true}, {"type": "double",
+  "name": "Olfactory_R", "required": true}, {"type": "double", "name": "Frontal_Med_Orb_L",
+  "required": true}, {"type": "double", "name": "Cingulum_Post_R", "required": true},
+  {"type": "double", "name": "Lingual_L", "required": true}, {"type": "double", "name":
+  "Occipital_Mid_L", "required": true}, {"type": "double", "name": "Parietal_Sup_L",
+  "required": true}, {"type": "double", "name": "Parietal_Inf_R", "required": true},
+  {"type": "double", "name": "SupraMarginal_L", "required": true}, {"type": "double",
+  "name": "Caudate_R", "required": true}, {"type": "double", "name": "Pallidum_R",
+  "required": true}, {"type": "double", "name": "Temporal_Mid_L", "required": true},
+  {"type": "double", "name": "Temporal_Pole_Mid_R", "required": true}, {"type": "double",
+  "name": "Temporal_Inf_L", "required": true}, {"type": "double", "name": "Cerebelum_4_5_L",
+  "required": true}, {"type": "double", "name": "Cerebelum_6_L", "required": true},
+  {"type": "double", "name": "Cerebelum_8_L", "required": true}, {"type": "double",
+  "name": "Cerebelum_10_L", "required": true}, {"type": "double", "name": "Cerebelum_10_R",
+  "required": true}, {"type": "long", "name": "label", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

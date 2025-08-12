@@ -1,0 +1,6 @@
+artifact_location: mlflow-artifacts:/914023194800710627
+creation_time: 1754957482311
+experiment_id: '914023194800710627'
+last_update_time: 1754957482311
+lifecycle_stage: active
+name: pca-means-rois
