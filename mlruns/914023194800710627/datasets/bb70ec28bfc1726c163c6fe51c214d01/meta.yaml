@@ -1,0 +1,20 @@
+digest: 00fb27f9
+name: dataset
+profile: '{"num_rows": 183, "num_elements": 3477}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Precentral_L", "required":
+  true}, {"type": "double", "name": "Precentral_R", "required": true}, {"type": "double",
+  "name": "Frontal_Sup_L", "required": true}, {"type": "double", "name": "Frontal_Sup_R",
+  "required": true}, {"type": "double", "name": "Frontal_Sup_Orb_L", "required": true},
+  {"type": "double", "name": "Frontal_Sup_Orb_R", "required": true}, {"type": "double",
+  "name": "Insula_L", "required": true}, {"type": "double", "name": "Insula_R", "required":
+  true}, {"type": "double", "name": "Cingulum_Ant_L", "required": true}, {"type":
+  "double", "name": "Cingulum_Ant_R", "required": true}, {"type": "double", "name":
+  "Precuneus_L", "required": true}, {"type": "double", "name": "Precuneus_R", "required":
+  true}, {"type": "double", "name": "Caudate_L", "required": true}, {"type": "double",
+  "name": "Caudate_R", "required": true}, {"type": "double", "name": "Putamen_L",
+  "required": true}, {"type": "double", "name": "Putamen_R", "required": true}, {"type":
+  "double", "name": "Thalamus_L", "required": true}, {"type": "double", "name": "Thalamus_R",
+  "required": true}, {"type": "boolean", "name": "diagnosis", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

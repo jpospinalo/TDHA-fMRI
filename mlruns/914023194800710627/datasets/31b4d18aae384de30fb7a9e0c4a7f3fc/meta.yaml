@@ -1,0 +1,22 @@
+digest: 19a26b2d
+name: dataset
+profile: '{"num_rows": 66, "num_elements": 1386}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Frontal_Inf_Oper_R", "required":
+  true}, {"type": "double", "name": "Supp_Motor_Area_R", "required": true}, {"type":
+  "double", "name": "Olfactory_L", "required": true}, {"type": "double", "name": "Insula_L",
+  "required": true}, {"type": "double", "name": "Calcarine_R", "required": true},
+  {"type": "double", "name": "Cuneus_R", "required": true}, {"type": "double", "name":
+  "Occipital_Sup_R", "required": true}, {"type": "double", "name": "Occipital_Mid_L",
+  "required": true}, {"type": "double", "name": "Occipital_Mid_R", "required": true},
+  {"type": "double", "name": "SupraMarginal_R", "required": true}, {"type": "double",
+  "name": "Angular_L", "required": true}, {"type": "double", "name": "Precuneus_R",
+  "required": true}, {"type": "double", "name": "Caudate_R", "required": true}, {"type":
+  "double", "name": "Thalamus_R", "required": true}, {"type": "double", "name": "Temporal_Sup_L",
+  "required": true}, {"type": "double", "name": "Temporal_Pole_Sup_L", "required":
+  true}, {"type": "double", "name": "Temporal_Mid_R", "required": true}, {"type":
+  "double", "name": "Cerebelum_Crus1_R", "required": true}, {"type": "double", "name":
+  "Cerebelum_Crus2_R", "required": true}, {"type": "double", "name": "Cerebelum_8_R",
+  "required": true}, {"type": "long", "name": "label", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

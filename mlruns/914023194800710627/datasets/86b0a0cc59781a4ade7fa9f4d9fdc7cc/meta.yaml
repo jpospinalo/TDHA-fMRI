@@ -1,0 +1,22 @@
+digest: f34dc4e1
+name: dataset
+profile: '{"num_rows": 183, "num_elements": 3843}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Precentral_L", "required":
+  true}, {"type": "double", "name": "Frontal_Inf_Tri_L", "required": true}, {"type":
+  "double", "name": "Supp_Motor_Area_R", "required": true}, {"type": "double", "name":
+  "Rectus_L", "required": true}, {"type": "double", "name": "Cingulum_Mid_L", "required":
+  true}, {"type": "double", "name": "Cingulum_Mid_R", "required": true}, {"type":
+  "double", "name": "Cingulum_Post_L", "required": true}, {"type": "double", "name":
+  "Cingulum_Post_R", "required": true}, {"type": "double", "name": "Hippocampus_R",
+  "required": true}, {"type": "double", "name": "Amygdala_R", "required": true}, {"type":
+  "double", "name": "Lingual_L", "required": true}, {"type": "double", "name": "Parietal_Sup_R",
+  "required": true}, {"type": "double", "name": "Precuneus_R", "required": true},
+  {"type": "double", "name": "Paracentral_Lobule_L", "required": true}, {"type": "double",
+  "name": "Temporal_Pole_Sup_R", "required": true}, {"type": "double", "name": "Temporal_Inf_R",
+  "required": true}, {"type": "double", "name": "Cerebelum_3_R", "required": true},
+  {"type": "double", "name": "Cerebelum_6_R", "required": true}, {"type": "double",
+  "name": "Cerebelum_10_R", "required": true}, {"type": "double", "name": "Vermis_7",
+  "required": true}, {"type": "long", "name": "label", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code
