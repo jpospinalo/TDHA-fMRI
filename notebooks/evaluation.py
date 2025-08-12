@@ -1,6 +1,8 @@
 
 import pandas as pd
 import numpy as np
+import mlflow
+
 from sklearn.model_selection import cross_validate
 
 
@@ -8,15 +10,23 @@ def validate(model, X, y, cv=5, metrics=["f1"]):
     results = cross_validate(model, X, y, cv=cv, 
                             return_train_score=True, 
                             scoring=metrics)
-    metric = metrics[0]
+   
     print("metrics:", model.__str__())
     print("")
+ 
+
+    validation_results = {}
     for metric in metrics:
-        print("{} train: {} +- {}".format(metric, results[f"train_{metric}"].mean(), results[f"train_{metric}"].std()))
-        print("{} test: {} +- {}".format(metric, results[f"test_{metric}"].mean(), results[f"test_{metric}"].std()))
+        validation_results[f"train_{metric}_mean"] = results[f"train_{metric}"].mean()
+        validation_results[f"train_{metric}_std"] = results[f"train_{metric}"].std()
+        validation_results[f"val_{metric}_mean"] =results[f"test_{metric}"].mean()
+        validation_results[f"val_{metric}_std"] = results[f"test_{metric}"].std()
+
+        print("{} train: {} +- {}".format(metric, validation_results[f"train_{metric}_mean"], validation_results[f"train_{metric}_std"]))
+        print("{} test: {} +- {}".format(metric, validation_results[f"val_{metric}_mean"], validation_results[f"val_{metric}_std"]))
         print("")
 
-    return results
+    return validation_results
 
 
 

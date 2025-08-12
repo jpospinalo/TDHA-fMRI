@@ -1,0 +1,22 @@
+digest: 160c602e
+name: dataset
+profile: '{"num_rows": 177, "num_elements": 3717}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Frontal_Mid_L", "required":
+  true}, {"type": "double", "name": "Frontal_Mid_R", "required": true}, {"type": "double",
+  "name": "Frontal_Inf_Tri_R", "required": true}, {"type": "double", "name": "Supp_Motor_Area_L",
+  "required": true}, {"type": "double", "name": "Frontal_Sup_Medial_R", "required":
+  true}, {"type": "double", "name": "Frontal_Med_Orb_R", "required": true}, {"type":
+  "double", "name": "Rectus_R", "required": true}, {"type": "double", "name": "Amygdala_L",
+  "required": true}, {"type": "double", "name": "Amygdala_R", "required": true}, {"type":
+  "double", "name": "Calcarine_R", "required": true}, {"type": "double", "name": "Occipital_Sup_L",
+  "required": true}, {"type": "double", "name": "Parietal_Inf_L", "required": true},
+  {"type": "double", "name": "Precuneus_R", "required": true}, {"type": "double",
+  "name": "Temporal_Inf_L", "required": true}, {"type": "double", "name": "Cerebelum_Crus2_R",
+  "required": true}, {"type": "double", "name": "Cerebelum_4_5_R", "required": true},
+  {"type": "double", "name": "Cerebelum_6_L", "required": true}, {"type": "double",
+  "name": "Cerebelum_7b_L", "required": true}, {"type": "double", "name": "Cerebelum_7b_R",
+  "required": true}, {"type": "double", "name": "Cerebelum_10_L", "required": true},
+  {"type": "long", "name": "label", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code

@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/914023194800710627/a22d3e5be1df4a10840a55d236c3582f/artifacts
+end_time: 1754958364339
+entry_point_name: ''
+experiment_id: '914023194800710627'
+lifecycle_stage: active
+run_id: a22d3e5be1df4a10840a55d236c3582f
+run_name: Peking-18-rois-same
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754958364176
+status: 3
+tags: []
+user_id: camilo
