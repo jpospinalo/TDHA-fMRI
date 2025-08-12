@@ -29,7 +29,7 @@ n samples:
 
 
 
-# __NYU HOLD-OUT Validation__
+# __NYU - Hold-Out Validation__
 
 | __rois__          | __Iteraciones__ | __Accuracy promedio__ | __Desviación estándar__ | __Rango resultados__ |
 |---------------|-------------------|-------------------|---------------------|------------------|
