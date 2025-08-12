@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/914023194800710627/abb1f1c1a9cd4bbeb73169112a318c20/artifacts
+end_time: 1754958363661
+entry_point_name: ''
+experiment_id: '914023194800710627'
+lifecycle_stage: active
+run_id: abb1f1c1a9cd4bbeb73169112a318c20
+run_name: KKI-18-rois-same
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754958363498
+status: 3
+tags: []
+user_id: camilo

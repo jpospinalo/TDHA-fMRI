@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/914023194800710627/38d4e6435c9e4a909afe94c3bd0aac76/artifacts
+end_time: 1754958364667
+entry_point_name: ''
+experiment_id: '914023194800710627'
+lifecycle_stage: active
+run_id: 38d4e6435c9e4a909afe94c3bd0aac76
+run_name: NeuroIMAGE-39-rois-same
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754958364517
+status: 3
+tags: []
+user_id: camilo

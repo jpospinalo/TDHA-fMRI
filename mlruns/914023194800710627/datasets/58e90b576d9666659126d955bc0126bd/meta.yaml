@@ -1,0 +1,22 @@
+digest: 89ba5db1
+name: dataset
+profile: '{"num_rows": 39, "num_elements": 819}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Frontal_Sup_Orb_R", "required":
+  true}, {"type": "double", "name": "Frontal_Inf_Orb_R", "required": true}, {"type":
+  "double", "name": "Frontal_Sup_Medial_R", "required": true}, {"type": "double",
+  "name": "Cingulum_Ant_L", "required": true}, {"type": "double", "name": "Hippocampus_R",
+  "required": true}, {"type": "double", "name": "Amygdala_L", "required": true}, {"type":
+  "double", "name": "Calcarine_L", "required": true}, {"type": "double", "name": "Fusiform_R",
+  "required": true}, {"type": "double", "name": "SupraMarginal_L", "required": true},
+  {"type": "double", "name": "Paracentral_Lobule_L", "required": true}, {"type": "double",
+  "name": "Paracentral_Lobule_R", "required": true}, {"type": "double", "name": "Putamen_L",
+  "required": true}, {"type": "double", "name": "Thalamus_L", "required": true}, {"type":
+  "double", "name": "Temporal_Sup_L", "required": true}, {"type": "double", "name":
+  "Temporal_Mid_L", "required": true}, {"type": "double", "name": "Temporal_Pole_Mid_L",
+  "required": true}, {"type": "double", "name": "Cerebelum_7b_R", "required": true},
+  {"type": "double", "name": "Cerebelum_10_R", "required": true}, {"type": "double",
+  "name": "Vermis_3", "required": true}, {"type": "double", "name": "Vermis_10", "required":
+  true}, {"type": "long", "name": "label", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.11/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code
