@@ -29,7 +29,7 @@ n samples:
 
 
 
-# __ Hold-Out Validation__
+# __Hold-Out Validation__
 
 ## NYU - Hold-Out Validation
 
