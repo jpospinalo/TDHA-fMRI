@@ -31,13 +31,9 @@ n samples:
 
 # __Hold-Out Validation__
 
-# __Hold-Out Validation__
-
 ## NYU - Hold-Out Validation
 
-## NYU - Hold-Out Validation
-
-> **Configuración de las pruebas:**  
+> **Configuración de las pruebas:** 
 > - Train 80% – Validation 20%  
 > - 20 repeticiones con semillas aleatorias distintas  
 > - Accuracy promedio y desviación estándar calculados sobre las repeticiones
