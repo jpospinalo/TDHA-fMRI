@@ -29,9 +29,9 @@ n samples:
 
 
 
-# __NYU - Hold-Out Validation__
+# __ Hold-Out Validation__
 
-# NYU - Hold-Out Validation
+## NYU - Hold-Out Validation
 
 | # | ROIs          | Iteraciones | Accuracy promedio | Desv. Estándar | Rango resultados |
 |---|---------------|-------------|-------------------|----------------|------------------|
