@@ -45,3 +45,77 @@ n samples:
 | 3 | 116-all-pca   | 20          | 0.601            | 0.070          | 0.361 - 0.667    |
 | 4 | 39            | 20          | 0.544            | 0.056          | 0.500 - 0.694    |
 | 5 | 116           | 20          | 0.542            | 0.073          | 0.472 - 0.722    |
+
+
+## Ablation Notation - MLFLOW
+
+#  Convenciones Experimentos de Ablación (NYU ADHD)
+
+
+---
+
+##  Estructura general del ID
+```
+<TRACK>-WL<win>-ST<st>-FC<fc_spec>-CH<chs>
+```
+
+---
+
+## TRACK
+- `B` = baseline (SVM / regresión logística / estático)  
+- `C` = cnn (FC dinámica con CNN)
+
+---
+
+
+## WL / ST
+- `WL<win_len>` → tamaño de ventana  
+- `ST<stride>` → stride  
+
+**Ejemplo:**  
+```
+WL60-ST10
+```
+
+---
+
+## FC (fc_spec)
+Tipos de conectividad funcional:
+
+- `P`  = Pearson  
+- `S`  = Spearman  
+
+**Sufijos opcionales:**  
+- `Z` = Fisher-z  
+- `A` = |z| (valor absoluto)  
+
+**Ejemplos:**  
+```
+FCPZ
+FCSPZ
+FCPZA
+```
+
+---
+
+## CH (chs)
+Canales sobre la FC dinámica, separados por `+`.
+
+- `M` = mean(z)  
+- `S` = std(z)  
+- `A` = mean(|z|)  
+- `p_10` = percentil 10  
+- `p_90` = percentil 90 
+
+**Avanzados:**  
+- `E` = espectral  
+- `D` = difusión  
+- `H` = entropía  
+- `C` = clustering  
+
+**Ejemplos:**  
+```
+CHM+S
+CHM
+CHM+S+E
+```
