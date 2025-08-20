@@ -47,9 +47,8 @@ n samples:
 | 5 | 116           | 20          | 0.542            | 0.073          | 0.472 - 0.722    |
 
 
-## Ablation Notation - MLFLOW
 
-#  Convenciones Experimentos de Ablación (NYU ADHD)
+#  Convenciones Experimentos de Ablación - MLFLOW
 
 
 ---
