@@ -13,7 +13,6 @@ import random
 from inspect import isclass
 
 import numpy as np
-import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Subset
@@ -25,6 +24,8 @@ from src.preprocessing.data_augmentation import *
 import numpy as np
 import torch
 from torch.utils.data import Dataset
+
+
 
 def _use_pinned(device):
     # Solo tiene sentido en CUDA; en MPS/CPU será False
@@ -144,7 +145,10 @@ def train_and_validate(model, train_loader, val_loader, device,
         cw = compute_class_weight(class_weight="balanced", classes=classes, y=y_train_all)
         class_weight_tensor = torch.tensor(cw, dtype=torch.float32, device=device)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
+    # param groups sin decay en norm/bias
+    param_groups = model.get_param_groups(weight_decay=weight_decay, skip_norm=True)
+    optimizer = torch.optim.AdamW(param_groups, lr=lr)
+
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode='min', factor=0.5, patience=5
     )
@@ -269,18 +273,7 @@ def train_and_validate(model, train_loader, val_loader, device,
 
     return history, best_labels, best_preds, best_probs, metrics, model
 
-# ------------------------------------------------------------
-# Stratified 5-Fold (NYU) con control de verbosidad
-# ------------------------------------------------------------
-from inspect import isclass
-import torch.nn as nn
-from torch.utils.data import DataLoader, Subset
-from sklearn.model_selection import StratifiedKFold
 
-from inspect import isclass
-import torch.nn as nn
-from torch.utils.data import DataLoader, Subset
-from sklearn.model_selection import StratifiedKFold
 
 # ---- añade este helper cerca de tus imports (una sola vez) ----
 def _use_pinned(device):
@@ -305,27 +298,192 @@ from sklearn.model_selection import StratifiedKFold
 # - train_and_validate(model, train_loader, val_loader, device, checkpoint_path, verbose, **train_kwargs)
 # - _extract_label_from_item(dataset[i])  # solo si dataset no expone .y
 
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support, roc_auc_score
+
+def _infer_probs(logits: torch.Tensor) -> torch.Tensor:
+    """
+    Convierte logits a probabilidades:
+      - Binario (2 clases): retorna probs de la clase 1 con shape (N,)
+      - Multiclase (K>=3): retorna probs por clase con shape (N, K)
+      - Logit único: sigmoid
+    """
+    with torch.no_grad():
+        if logits.ndim == 2 and logits.shape[1] == 2:      # binario (2 columnas)
+            probs = torch.softmax(logits, dim=1)[:, 1]
+        elif logits.ndim == 2 and logits.shape[1] > 2:     # multiclase
+            probs = torch.softmax(logits, dim=1)
+        elif logits.ndim == 1:                              # binario (1 logit)
+            probs = torch.sigmoid(logits)
+        else:
+            # fallback genérico
+            probs = torch.softmax(logits, dim=-1)
+            if probs.ndim == 2 and probs.shape[1] == 2:
+                probs = probs[:, 1]
+    return probs
+
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support, roc_auc_score
+
+def _evaluate_loader(
+    model,
+    loader,
+    device,
+    threshold: float = 0.5,
+    average_multiclass: str = "macro",  # 'macro'|'weighted'|'micro'
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """
+    Evalúa un DataLoader y devuelve y_true, y_pred, y_prob y métricas.
+    - Binario: average='binary' si hay {0,1}. AUC solo si y_true tiene ambas clases.
+      * Si y_prob tiene NaN/inf, se filtran para AUC.
+      * Si los scores son constantes (sin varianza) y hay ambas clases -> AUC=0.5.
+    - Multiclase: average=average_multiclass, AUC=ovo si es posible; si no, NaN.
+    """
+    model.eval()
+    ys, yh, yp = [], [], []
+
+    with torch.no_grad():
+        for xb, yb in loader:
+            xb = xb.to(device, non_blocking=True)
+            # ¡NO muevas yb al device aquí!
+            logits = model(xb)
+            probs = _infer_probs(logits)
+
+            if probs.ndim == 1:
+                preds = (probs >= threshold).long()
+                yp.append(probs.detach().cpu().numpy())
+            else:
+                preds = torch.argmax(probs, dim=1)
+                yp.append(probs.detach().cpu().numpy())
+
+            ys.append(yb.detach().cpu().numpy())   # yb permanece en CPU
+            yh.append(preds.detach().cpu().numpy())
+
+
+    y_true = np.concatenate(ys)
+    y_pred = np.concatenate(yh)
+    y_prob = np.concatenate(yp)
+
+    # --- SANEAR y_true: deben ser 0/1 enteros ---
+    if not np.issubdtype(y_true.dtype, np.integer):
+        y_true = y_true.astype(np.int64, copy=False)
+
+    uniq_before = np.unique(y_true)
+    if not set(uniq_before).issubset({0, 1}):
+        # Mapear "no-cero -> 1" (válido porque el problema es binario)
+        y_true = (y_true != 0).astype(np.int64, copy=False)
+        uniq_after = np.unique(y_true)
+        print("[SANEAR y_true] Valores raros detectados:", uniq_before, "=> mapeados a", uniq_after)
+
+    # 🔍 Debug: distribución y calidad de scores
+  #  print("Eval TRAIN/VAL dist:", np.unique(y_true, return_counts=True),
+  #        "| score finite ratio:", float(np.isfinite(y_prob).mean()),
+  #        "| score var:", float(np.var(y_prob)))
+
+    # Accuracy
+    acc = accuracy_score(y_true, y_pred)
+
+    # PRF1 + AUC
+    unique_all = np.unique(np.concatenate([y_true, y_pred]))
+    if set(unique_all).issubset({0, 1}):
+        # --- Binario ---
+        prec, rec, f1, _ = precision_recall_fscore_support(
+            y_true, y_pred, average="binary", zero_division=0
+        )
+
+        # AUC binario solo si y_true tiene ambas clases
+        if set(np.unique(y_true)) == {0, 1}:
+            # y_prob para binario es 1D; sanear NaN/inf
+            y_score = y_prob
+            finite_mask = np.isfinite(y_score)
+            y_score_clean = y_score[finite_mask]
+            y_true_clean  = y_true[finite_mask]
+
+            if y_score_clean.size == 0:
+                auc = np.nan
+            else:
+                # Si tras filtrar hay ambas clases
+                if set(np.unique(y_true_clean)) == {0, 1}:
+                    # Scores constantes => AUC=0.5
+                    if np.allclose(y_score_clean, y_score_clean[0]):
+                        auc = 0.5
+                    else:
+                        try:
+                            auc = roc_auc_score(y_true_clean, y_score_clean)
+                        except Exception:
+                            # Fallback por si alguna librería lanza
+                            auc = 0.5 if np.allclose(y_score_clean, y_score_clean[0]) else np.nan
+                else:
+                    auc = np.nan
+        else:
+            auc = np.nan
+    else:
+        # --- Multiclase ---
+        prec, rec, f1, _ = precision_recall_fscore_support(
+            y_true, y_pred, average=average_multiclass, zero_division=0
+        )
+        try:
+            auc = roc_auc_score(y_true, y_prob, multi_class="ovo")
+        except Exception:
+            auc = np.nan
+
+    metrics = dict(accuracy=acc, precision=prec, recall=rec, f1=f1, auc=auc)
+    return y_true, y_pred, y_prob, metrics
+
+
+from sklearn.model_selection import StratifiedKFold
+import numpy as np
+
+def _make_stratified_splits_strict(y_all, n_splits=5, seed=42, max_tries=100):
+    """
+    Genera splits estratificados garantizando que en CADA fold
+    haya al menos una muestra de cada clase, tanto en train como en val.
+
+    Retorna:
+      - splits: lista de (train_idx, val_idx)
+      - used_seed: semilla usada (puede ser distinta si hubo que reintentar)
+    """
+    classes = np.unique(y_all)
+    if len(classes) < 2:
+        raise ValueError("Necesitas al menos dos clases para StratifiedKFold.")
+
+    for try_seed in range(seed, seed + max_tries):
+        skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=try_seed)
+        splits = list(skf.split(np.zeros_like(y_all), y_all))
+
+        ok = True
+        for tr_idx, va_idx in splits:
+            if len(np.unique(y_all[tr_idx])) < 2 or len(np.unique(y_all[va_idx])) < 2:
+                ok = False
+                break
+        if ok:
+            return splits, try_seed
+
+    raise RuntimeError(
+        f"No se pudo generar una partición válida con {n_splits} folds tras {max_tries} intentos."
+    )
+
+
 def run_stratified_kfold(
     dataset,
     create_model_fn,
     device,
-    n_splits=8,                 # <=--- ahora configurable
+    n_splits=8,
     batch_size=32,
     num_workers=0,
     seed=42,
     out_dir="checkpoints/nyu_kfold",
-    verbose_epochs=True,        # imprime métricas por época dentro del trainer
-    verbose_cv=True,            # imprime resumen por fold y promedio final
-    train_dataset_builder=None, # callable: (base_dataset, indices) -> Dataset (con augment SOLO en train)
-    val_dataset_builder=None,   # callable: (base_dataset, indices) -> Dataset (sin augment)
-    generator=None,             # torch.Generator opcional para DataLoader reproducible
-    **train_kwargs              # epochs, lr, weight_decay, es_patience, save_best_on, early_stop_on, final_selection, class_weight_mode...
+    verbose_epochs=True,
+    verbose_cv=False,
+    train_dataset_builder=None,
+    val_dataset_builder=None,
+    generator=None,
+    **train_kwargs
 ):
     """
-    Ejecuta k-fold estratificado. Si pasas builders, puedes crear datasets
-    distintos por fold (e.g., con augment en train y sin augment en val).
-
-    Retorna: fold_metrics(list[dict]), avg(dict), std(dict)
+    Ejecuta k-fold estratificado y reporta métricas de TRAIN y VALIDACIÓN.
+    Garantiza que cada fold (train/val) tenga ambas clases {0,1} (vía _make_stratified_splits_strict).
+    Retorna:
+      - fold_metrics_val, avg_val, std_val
+      - fold_metrics_train, avg_tr, std_tr
     """
     # ---- Semillas y carpeta de salida ----
     set_seed(seed)
@@ -333,51 +491,53 @@ def run_stratified_kfold(
 
     # ---- Etiquetas para estratificación ----
     try:
-        y_all = dataset.y
-        y_all = y_all.cpu().numpy() if torch.is_tensor(y_all) else np.asarray(y_all)
+        y_all = getattr(dataset, "y_np", None)
+        if y_all is None:
+            y_all = dataset.y
+            y_all = y_all.cpu().numpy() if torch.is_tensor(y_all) else np.asarray(y_all)
     except AttributeError:
         y_all = np.array([_extract_label_from_item(dataset[i]) for i in range(len(dataset))])
     y_all = y_all.astype(int).ravel()
     assert len(y_all) == len(dataset), "Las etiquetas y el dataset no tienen la misma longitud"
 
-    # Validación: n_splits no puede exceder el mínimo por clase
-    _, counts = np.unique(y_all, return_counts=True)
-    min_per_class = int(counts.min())
-    if n_splits > min_per_class:
-        raise ValueError(
-            f"n_splits={n_splits} excede el mínimo por clase ({min_per_class}). "
-            f"Reduce n_splits o re-balancea."
-        )
+
+    # ---- Splits estrictos (garantizan ambas clases en cada fold) ----
+    splits, used_seed = _make_stratified_splits_strict(y_all, n_splits, seed)
+    if verbose_cv and used_seed != seed:
+        print(f"[Info] Ajusté random_state de {seed} a {used_seed} para obtener folds válidos.")
 
     # ---- Generator para DataLoader (shuffle reproducible) ----
     if generator is None:
         generator = torch.Generator()
-        generator.manual_seed(seed)
+        generator.manual_seed(used_seed)
 
-    # SOLO en CUDA usamos memoria "pinned"
     pin = _use_pinned(device)
 
-    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
-    fold_metrics = []
+    # ---- Logging de distribución por fold + asserts de seguridad ----
+    if verbose_cv:
+        from collections import Counter
+        for f, (tr_idx, va_idx) in enumerate(splits, 1):
+            print(f"Fold {f} | TRAIN dist: {Counter(y_all[tr_idx])} | VAL dist: {Counter(y_all[va_idx])}")
+
+    fold_metrics_val = []
+    fold_metrics_train = []
 
     # Evita colisión si el caller metió 'verbose' en train_kwargs
     local_train_kwargs = dict(train_kwargs)
     local_train_kwargs.pop('verbose', None)
 
-    for fold, (tr_idx, va_idx) in enumerate(skf.split(np.zeros_like(y_all), y_all), 1):
+    for fold, (tr_idx, va_idx) in enumerate(splits, 1):
         if verbose_cv:
             print(f"\n===== Fold {fold}/{n_splits} =====")
 
-        # ---- Datasets por fold (augment SOLO en train) ----
-        if callable(train_dataset_builder):
-            train_ds = train_dataset_builder(dataset, tr_idx)
-        else:
-            train_ds = Subset(dataset, tr_idx)
+        # Seguridad extra: ambas clases en TR/VAL (ya garantizado, pero por si acaso)
+        u_tr, u_va = np.unique(y_all[tr_idx]), np.unique(y_all[va_idx])
+        assert set(u_tr) == {0, 1}, f"Fold {fold}: TRAIN no tiene ambas clases: {u_tr}"
+        assert set(u_va) == {0, 1}, f"Fold {fold}: VAL no tiene ambas clases: {u_va}"
 
-        if callable(val_dataset_builder):
-            val_ds = val_dataset_builder(dataset, va_idx)
-        else:
-            val_ds = Subset(dataset, va_idx)
+        # ---- Datasets por fold ----
+        train_ds = train_dataset_builder(dataset, tr_idx) if callable(train_dataset_builder) else Subset(dataset, tr_idx)
+        val_ds   = val_dataset_builder(dataset, va_idx)   if callable(val_dataset_builder)   else Subset(dataset, va_idx)
 
         # ---- DataLoaders ----
         train_loader = DataLoader(
@@ -400,31 +560,62 @@ def run_stratified_kfold(
 
         ckpt_base = os.path.join(out_dir, f"fold{fold}")
 
-        # ---- Entrenar y evaluar ----
-        history, y_true, y_pred, y_prob, metrics, _ = train_and_validate(
+        # ---- Entrenar + métricas de VALIDACIÓN (tu rutina) ----
+        history, y_true_val, y_pred_val, y_prob_val, metrics_val, _ = train_and_validate(
             model, train_loader, val_loader, device,
             checkpoint_path=ckpt_base + ".pt",
             verbose=verbose_epochs,
             **local_train_kwargs
         )
-        metrics['fold'] = fold
-        fold_metrics.append(metrics)
+
+        # ---- Métricas de TRAIN con loader limpio (sin shuffle/drop_last) ----
+        train_eval_loader = DataLoader(
+            train_ds, batch_size=batch_size, shuffle=False,
+            num_workers=num_workers, drop_last=False,
+            worker_init_fn=_seed_worker, generator=generator,
+            pin_memory=pin
+        )
+        _, _, _, metrics_tr = _evaluate_loader(model, train_eval_loader, device)
+
+        # ---- Guardar métricas ----
+        mv = dict(metrics_val); mv['fold'] = fold
+        mt = dict(metrics_tr);  mt['fold'] = fold
+        fold_metrics_val.append(mv)
+        fold_metrics_train.append(mt)
 
         if verbose_cv:
-            print(f"Fold {fold} — "
-                  f"Acc:{metrics['accuracy']:.4f} | Prec:{metrics['precision']:.4f} "
-                  f"| Rec:{metrics['recall']:.4f} | F1:{metrics['f1']:.4f} | AUC:{metrics['auc']:.4f}")
+            print(f"[TRAIN] Acc:{mt['accuracy']:.4f} | Prec:{mt['precision']:.4f} | Rec:{mt['recall']:.4f} | F1:{mt['f1']:.4f} | AUC:{mt['auc']:.4f}")
+            print(f"[VAL]   Acc:{mv['accuracy']:.4f} | Prec:{mv['precision']:.4f} | Rec:{mv['recall']:.4f} | F1:{mv['f1']:.4f} | AUC:{mv['auc']:.4f}")
 
-    # ---- Promedio y std (muestral) ----
+    # ---- Promedio y std (robustos a NaNs) ----
     keys = ['accuracy', 'precision', 'recall', 'f1', 'auc']
-    vals = {k: np.array([m[k] for m in fold_metrics], dtype=float) for k in keys}
-    avg  = {k: float(np.nanmean(vals[k])) for k in keys}
-    std  = {k: float(np.nanstd(vals[k], ddof=1)) for k in keys}
+
+    def _avg_std_safe(metrics_list, keys=keys):
+        avg, std = {}, {}
+        for k in keys:
+            arr = np.array([m[k] for m in metrics_list], dtype=float)
+            if np.all(np.isnan(arr)):
+                avg[k], std[k] = np.nan, np.nan
+            else:
+                avg[k] = float(np.nanmean(arr))
+                valid = np.isfinite(arr)
+                std[k] = float(np.nanstd(arr[valid], ddof=1)) if valid.sum() >= 2 else np.nan
+        return avg, std
+
+    def _fmt(avg, std, keys=keys):
+        f = lambda x: "N/A" if (x is None or (isinstance(x, float) and np.isnan(x))) else f"{x:.4f}"
+        return {k: f"{f(avg[k])} ± {f(std[k])}" for k in keys}
+
+    avg_val, std_val = _avg_std_safe(fold_metrics_val)
+    avg_tr,  std_tr  = _avg_std_safe(fold_metrics_train)
 
     if verbose_cv:
-        print(f"\n===== Promedio CV ({n_splits} folds) =====")
-        print({k: f"{avg[k]:.4f} ± {std[k]:.4f}" for k in keys})
+        print()
+       # print(f"\n===== Promedio CV TRAIN ({n_splits} folds) =====")
+        print(f'CV TRAIN ({n_splits} folds): {_fmt(avg_tr, std_tr)}')
+      #  print(f"\n===== Promedio CV VALIDACIÓN ({n_splits} folds) =====")
+        print(f'CV VALID ({n_splits} folds): {_fmt(avg_val, std_val)}')
 
-    return fold_metrics, avg, std
+    return fold_metrics_val, avg_val, std_val, fold_metrics_train, avg_tr, std_tr
 
 
