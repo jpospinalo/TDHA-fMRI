@@ -68,7 +68,8 @@ def load_multisite_data(
     # Ruta por defecto robusta (relativa al archivo de este módulo)
     if base_path is None:
         module_dir = Path(__file__).resolve().parent
-        base_path = module_dir.parent / "data" / "raw-bold-data" / f"{n_rois}-rois-dataset"
+        base_path = module_dir.parent.parent / "data" / "raw-bold-data" / f"{n_rois}-rois-dataset"
+
 
     base_dir = Path(base_path)
 

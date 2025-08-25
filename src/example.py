@@ -1,6 +1,6 @@
-from load_bold_data import load_multisite_data
-from fc_builder import DynamicFcBuilder
-from channel_builder import FcChannelBuilder, extract_channels
+from src.utils.load_bold_data import load_multisite_data
+from src.preprocessing.fc_builder import DynamicFcBuilder
+from src.preprocessing.channel_builder import FcChannelBuilder, extract_channels
 import numpy as np
 from tqdm import tqdm 
 

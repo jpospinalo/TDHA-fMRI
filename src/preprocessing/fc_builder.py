@@ -1,6 +1,5 @@
 import numpy as np
 from typing import Literal, Tuple, Iterable, List, Union, Any
-from load_bold_data import load_multisite_data
 
 class DynamicFcBuilder:
     """
@@ -16,8 +15,8 @@ class DynamicFcBuilder:
                  step: int = 15,
                  norm: Literal["zscore","robust","demean","none"] = "zscore",
                  ddof: int = 0,
-                 fisher: bool = True,
-                 diag_zero: bool = True,
+                 fisher: bool = False,
+                 diag_zero: bool = False,
                  clip_eps: float = 1e-4,
                  eps_std: float = 1e-6,
                  handle_nans: Literal["none","impute"] = "none",
