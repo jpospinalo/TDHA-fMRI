@@ -294,33 +294,14 @@ print("Torch CUDA available:", torch.cuda.is_available())
 dir_list = [
     {
     "dir_name": "NYU",
-    "rois_labels": "rois_20_labels_nyu",
+    "rois_labels": "rois_12_labels_nyu",
     "single_phenotype_file": True,
     },
-    {
-    "dir_name": "NeuroIMAGE",
-    "rois_labels": "rois_20_labels_NeuroIMAGE",
-    "single_phenotype_file": True,
-    },
-    {
-    "dir_name": "KKI",
-    "rois_labels": "rois_20_labels_KKI",
-    "single_phenotype_file": True,
-    },
-    {
-    "dir_name": "OHSU",
-    "rois_labels": "rois_20_labels_OSHU",
-    "single_phenotype_file": True,
-    }, 
-    {
-    "dir_name": "Peking",
-    "rois_labels": "rois_20_labels_Peking",
-    "single_phenotype_file": False,
-    },
+
     ] 
 
 
-n_rois = 20
+n_rois = 12
 
 output_dir = f"./data/raw-bold-data/{n_rois}-rois-dataset"
 
@@ -330,13 +311,13 @@ if not os.path.exists(f"{output_dir}"):
 for dataset in dir_list:
     
     rois_labels = dataset["rois_labels"]
-    rois_labels = "rois_20_labels_COMPLETA"
+    
     print(10*"*")
     print("processing {} ...".format(dataset["dir_name"]))
     print(10*"*")
 
-    atlas_path = f"data-extraction/output_rois/{rois_labels}/mis-{rois_labels}_rois_multilabel.nii.gz"
-    rois_names_path  =  f"data-extraction/output_rois/{rois_labels}/mis-{rois_labels}_rois_names.csv"
+    atlas_path = f"bold-data-extraction/output_rois/{rois_labels}/mis-{rois_labels}_rois_multilabel.nii.gz"
+    rois_names_path  =  f"bold-data-extraction/output_rois/{rois_labels}/mis-{rois_labels}_rois_names.csv"
 
     extract_from_dir(dir_name=dataset["dir_name"], 
                      single_phenotype_file=dataset["single_phenotype_file"], # if you want to load multiple phenotypic CSVs, set single_phenotype_file to False
