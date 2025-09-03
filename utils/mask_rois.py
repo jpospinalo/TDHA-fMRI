@@ -5,8 +5,8 @@ import os
 
 
 # 1) Ruta de tu atlas original y carga
-base_dir = "./data-extraction/atlas"
-out_put_dir = "./data-extraction/output_rois"
+base_dir = "./bold-data-extraction/atlas"
+out_put_dir = "./bold-data-extraction/output_rois"
 rois_names_file = "aal116NodeNames.csv"
 
 atlas_path = f"{base_dir}/aal.nii.gz"
@@ -37,49 +37,23 @@ def mask_rois(aal_data, labels):
 
 
 dir_list = [
-     {
-    "dir_name": "COMPLETA",
-    "rois_labels": "rois_20_labels_COMPLETA",
-    "rois": [4, 5, 9, 10, 16, 20, 27, 32, 56, 58, 59, 60, 61, 62, 68, 69, 82, 92, 99, 105]
+    {
+    "dir_name": "NYU",
+    "rois_labels": "rois_12_labels_nyu",
+    "rois": [3, 30, 31, 32, 67, 68, 71, 72, 73, 74, 77, 78]
     },
     {
     "dir_name": "NYU",
-    "rois_labels": "rois_20_labels_nyu",
-    "rois": [61, 41, 102, 42, 14, 44, 8, 101, 94, 99, 7, 28, 19, 24, 98, 49, 68, 107, 26, 89]
-    },
-    {
-    "dir_name": "NeuroIMAGE",
-    "rois_labels": "rois_20_labels_NeuroIMAGE",
-    "rois": [6, 16, 24, 31, 38, 41, 43, 56, 63, 69, 70, 73, 77, 81, 85, 87, 102, 108, 110, 116]
-    },
-    {
-    "dir_name": "KKI",
-    "rois_labels": "rois_20_labels_KKI",
-    "rois": [8, 76, 85, 59, 25, 36, 89, 103, 22, 63, 62, 21, 107, 97, 51, 108, 88, 47, 72, 99]
-    },
-    {
-    "dir_name": "OHSU",
-    "rois_labels": "rois_20_labels_OSHU",
-    "rois": [12, 29, 20, 104, 21, 68, 46, 44, 52, 64, 51, 65, 81, 94, 86, 78, 50, 83, 92, 72]
-    },
-    {
-    "dir_name": "Peking",   
-    "rois_labels": "rois_20_labels_Peking",
-    "rois": [113, 36, 60, 34, 33, 96, 68, 38, 20, 108, 47, 13, 27, 35, 69, 42, 100, 84, 1, 90]
+    "rois_labels": "rois_32_labels_nyu",
+    "rois": [3, 4, 7, 8, 11, 12, 23, 24, 27, 28, 29, 30, 31, 32, 35, 36, 37, 38, 59, 60, 61, 62, 63, 64 ,65 ,66, 77, 78, 83, 84, 85, 86, 95, 96, 99, 100, 109, 110, 111]
     },
     
     ] 
 
-rois_18_labels = [1,2,3,4,5,6,29,30,31,32,67,68,71,72,73,74,77,78]
-rois_20_labels_KKI = [8, 76, 85, 59, 25, 36, 89, 103, 22, 63, 62, 21, 107, 97, 51, 108, 88, 47, 72, 99]
-rois_20_labels_completa = [4, 5, 9, 10, 16, 20, 27, 32, 56, 58, 59, 60, 61, 62, 68, 69, 82, 92, 99, 105]
-rois_20_labels_nyu = [61, 41, 102, 42, 14, 44, 8, 101, 94, 99, 7, 28, 19, 24, 98, 49, 68, 107, 26, 89]
-rois_20_labels_NeuroIMAGE = [6, 16, 24, 31, 38, 41, 43, 56, 63, 69, 70, 73, 77, 81, 85, 87, 102, 108, 110, 116]
-rois_20_labels_OSHU  = [12, 29, 20, 104, 21, 68, 46, 44, 52, 64, 51, 65, 81, 94, 86, 78, 50, 83, 92, 72]
-rois_20_labels_PEKING = [ 113, 36, 60, 34, 33, 96, 68, 38, 20, 108, 47, 13, 27, 35, 69, 42, 100, 84, 1, 90]
-
 rois_39_labels = [3, 4, 7, 8, 11, 12, 23, 24, 27, 28, 29, 30, 31, 32, 35, 36, 37, 38, 59, 60, 61, 62, 63, 64 ,65 ,66, 77, 78, 83, 84, 85, 86, 95, 96, 99, 100, 109, 110, 111]
 rois_116_labels = df_rois_names['id'].tolist()
+
+
 
 for  dir_info in dir_list:
     
