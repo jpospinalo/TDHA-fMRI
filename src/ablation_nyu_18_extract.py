@@ -13,7 +13,7 @@ import joblib
 def build_features(train, labels, 
                    params={"fisher": True, "pearson": False, 
                           "spearman": False, "difussion": False, 
-                          "spectral": False, "ddt": True, 
+                          "spectral": False, "ddt": False, 
                            "win_len": 40, "step": 15}):
     
     
@@ -96,8 +96,8 @@ Canal : z_fisher + Spectral + Difussion
 """
 
 C = 0.4
-params={"fisher": True, "pearson": False, 
-        "spearman": False, "difussion": False, 
+params={"fisher": True, "pearson": True, 
+        "spearman": False, "difussion": True, 
         "spectral": True, "ddt": False, "win_len":  40, "step": 15}
 
 
