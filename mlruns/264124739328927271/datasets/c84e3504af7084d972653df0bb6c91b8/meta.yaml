@@ -1,0 +1,36 @@
+digest: 1fcf3eb8
+name: dataset
+profile: '{"num_rows": 78, "num_elements": 3120}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "Frontal_Sup_L", "required":
+  true}, {"type": "double", "name": "Frontal_Sup_R", "required": true}, {"type": "double",
+  "name": "Frontal_Mid_L", "required": true}, {"type": "double", "name": "Frontal_Mid_R",
+  "required": true}, {"type": "double", "name": "Frontal_Inf_Oper_L", "required":
+  true}, {"type": "double", "name": "Frontal_Inf_Oper_R", "required": true}, {"type":
+  "double", "name": "Frontal_Sup_Medial_L", "required": true}, {"type": "double",
+  "name": "Frontal_Sup_Medial_R", "required": true}, {"type": "double", "name": "Rectus_L",
+  "required": true}, {"type": "double", "name": "Rectus_R", "required": true}, {"type":
+  "double", "name": "Insula_L", "required": true}, {"type": "double", "name": "Insula_R",
+  "required": true}, {"type": "double", "name": "Cingulum_Ant_L", "required": true},
+  {"type": "double", "name": "Cingulum_Ant_R", "required": true}, {"type": "double",
+  "name": "Cingulum_Post_L", "required": true}, {"type": "double", "name": "Cingulum_Post_R",
+  "required": true}, {"type": "double", "name": "Hippocampus_L", "required": true},
+  {"type": "double", "name": "Hippocampus_R", "required": true}, {"type": "double",
+  "name": "Parietal_Sup_L", "required": true}, {"type": "double", "name": "Parietal_Sup_R",
+  "required": true}, {"type": "double", "name": "Parietal_Inf_L", "required": true},
+  {"type": "double", "name": "Parietal_Inf_R", "required": true}, {"type": "double",
+  "name": "SupraMarginal_L", "required": true}, {"type": "double", "name": "SupraMarginal_R",
+  "required": true}, {"type": "double", "name": "Angular_L", "required": true}, {"type":
+  "double", "name": "Angular_R", "required": true}, {"type": "double", "name": "Thalamus_L",
+  "required": true}, {"type": "double", "name": "Thalamus_R", "required": true}, {"type":
+  "double", "name": "Temporal_Pole_Sup_L", "required": true}, {"type": "double", "name":
+  "Temporal_Pole_Sup_R", "required": true}, {"type": "double", "name": "Temporal_Mid_L",
+  "required": true}, {"type": "double", "name": "Temporal_Mid_R", "required": true},
+  {"type": "double", "name": "Cerebelum_3_L", "required": true}, {"type": "double",
+  "name": "Cerebelum_3_R", "required": true}, {"type": "double", "name": "Cerebelum_6_L",
+  "required": true}, {"type": "double", "name": "Cerebelum_6_R", "required": true},
+  {"type": "double", "name": "Vermis_1_2", "required": true}, {"type": "double", "name":
+  "Vermis_3", "required": true}, {"type": "double", "name": "Vermis_4_5", "required":
+  true}, {"type": "boolean", "name": "diagnosis", "required": true}]}'
+source: '{"tags": {"mlflow.user": "camilo", "mlflow.source.name": "/home/camilo/Code/TDHA-fMRI/env/lib/python3.12/site-packages/ipykernel_launcher.py",
+  "mlflow.source.type": "LOCAL"}}'
+source_type: code
