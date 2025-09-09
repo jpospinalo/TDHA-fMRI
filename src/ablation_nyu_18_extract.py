@@ -10,6 +10,7 @@ import mlflow
 import numpy as np
 import joblib
 
+n_rois = 18
 def build_features(train, labels, 
                    params={"fisher": True, "pearson": False, 
                           "spearman": False, "difussion": False, 
@@ -41,8 +42,8 @@ def build_features(train, labels,
             # Fisher-z (convierte a z si llega en r)
             use_fisher=params["fisher"],
             # "mean", "std", "p10", "p90", "absmean"
-            fisher_stats=("mean", ), 
-
+            #fisher_stats=("mean", ), 
+            fisher_stats=(),
             # Pearson r (convierte a r si llega en z)
             # "mean", "std", "p10", "p90", "absmean"
             use_pearson=params["pearson"],
@@ -84,7 +85,11 @@ def build_features(train, labels,
     return X, y
 
 
+<<<<<<< HEAD
 _, _, train, labels, sites = load_multisite_data(n_rois=32)
+=======
+_, _, train, labels, sites = load_multisite_data(n_rois=n_rois)
+>>>>>>> a487a8f5d2934cef75a5db23e7125c51ebc79746
 
 
 """
@@ -95,15 +100,30 @@ Canal : z_fisher + Difussion
 Canal : z_fisher + Spectral + Difussion
 """
 
+<<<<<<< HEAD
 
 params={"fisher": True, "pearson": False, 
         "spearman": False, "difussion": False, 
         "spectral": False, "ddt": False, "win_len":  40, "step": 15}
+=======
+C = 0.4
+params={"fisher": True, "pearson": False, 
+        "spearman": False, "difussion": False, 
+        "spectral": False, "ddt": False, "win_len":  1, "step": 1}
+>>>>>>> a487a8f5d2934cef75a5db23e7125c51ebc79746
 
 
 X, y = build_features(train, labels, params=params)
 print("BUILD", X.shape)
 
+import os
 
+<<<<<<< HEAD
 joblib.dump(X, "/tmp/X_32.joblib")
 joblib.dump(y, "/tmp/y_32.joblib")
+=======
+print("*******************", os.getcwd())
+
+#joblib.dump(X, f"data/fcm-fisher/X_172_{n_rois}.joblib")
+#joblib.dump(y, f"data/fcm-fisher/y_172_{n_rois}.joblib")
+>>>>>>> a487a8f5d2934cef75a5db23e7125c51ebc79746
