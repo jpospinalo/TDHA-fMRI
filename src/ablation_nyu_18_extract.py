@@ -84,7 +84,7 @@ def build_features(train, labels,
     return X, y
 
 
-_, _, train, labels, sites = load_multisite_data(n_rois=18)
+_, _, train, labels, sites = load_multisite_data(n_rois=32)
 
 
 """
@@ -95,15 +95,15 @@ Canal : z_fisher + Difussion
 Canal : z_fisher + Spectral + Difussion
 """
 
-C = 0.4
-params={"fisher": True, "pearson": True, 
-        "spearman": False, "difussion": True, 
-        "spectral": True, "ddt": False, "win_len":  40, "step": 15}
+
+params={"fisher": True, "pearson": False, 
+        "spearman": False, "difussion": False, 
+        "spectral": False, "ddt": False, "win_len":  40, "step": 15}
 
 
 X, y = build_features(train, labels, params=params)
 print("BUILD", X.shape)
 
 
-joblib.dump(X, "/tmp/X.joblib")
-joblib.dump(y, "/tmp/y.joblib")
+joblib.dump(X, "/tmp/X_32.joblib")
+joblib.dump(y, "/tmp/y_32.joblib")
