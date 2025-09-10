@@ -10,6 +10,7 @@ import mlflow
 import numpy as np
 import joblib
 
+n_rois = 18
 def build_features(train, labels, 
                    params={"fisher": True, "pearson": False, 
                           "spearman": False, "difussion": False, 
@@ -84,7 +85,7 @@ def build_features(train, labels,
     return X, y
 
 
-_, _, train, labels, sites = load_multisite_data(n_rois=18)
+_, _, train, labels, sites = load_multisite_data(n_rois=n_rois)
 
 
 """
@@ -98,12 +99,19 @@ Canal : z_fisher + Spectral + Difussion
 C = 0.4
 params={"fisher": True, "pearson": False, 
         "spearman": False, "difussion": False, 
-        "spectral": False, "ddt": False, "win_len":  40, "step": 15}
+        "spectral": False, "ddt": False, "win_len":  40, "step": 15} 
 
 
 X, y = build_features(train, labels, params=params)
-print("BUILD", X.shape)
-print(X.max())
 
-#joblib.dump(X, "/tmp/X.joblib")
-#joblib.dump(y, "/tmp/y.joblib")
+
+
+
+print('\n---fc generation---')
+        # Para TODOS los sujetos (train es lista de (R,T)):
+print("original data", np.array(train).shape)
+print("BUILD", X.shape)
+print("max ", X.max(), "min", X.min())
+print("y = ", y)
+joblib.dump(X, f"data/fc-fisher-mean/X{n_rois}.joblib")
+joblib.dump(y, f"data/fc-fisher-mean/y{n_rois}.joblib")
