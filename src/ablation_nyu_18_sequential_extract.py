@@ -99,7 +99,7 @@ Canal : z_fisher + Spectral + Difussion
 C = 0.4
 params={"fisher": True, "pearson": False, 
         "spearman": False, "difussion": False, 
-        "spectral": False, "ddt": False, "win_len":  1, "step": 1}
+        "spectral": False, "ddt": False, "win_len":  40, "step": 15}
 
 
 builder = DynamicFcBuilder(
@@ -117,11 +117,15 @@ print('Sujetos procesados:', len(fcs_list))
 print('Ejemplo shape primer sujeto:', fcs_list[0].shape)
 
 print(fcs_list.shape)
-X, y = fcs_list, labels
+#X, y = fcs_list, labels
+X_mean, y_mean = build_features(train, labels, params=params)
 
 import os
 
 print("*******************", os.getcwd())
-
+print(X_mean.max())
+#
+# print(np.mean(X, axis=0)[0])
+"""
 joblib.dump(X, f"data/fcm-fisher/X_172_{n_rois}.joblib")
-joblib.dump(y, f"data/fcm-fisher/y_172_{n_rois}.joblib")
+joblib.dump(y, f"data/fcm-fisher/y_172_{n_rois}.joblib")"""
