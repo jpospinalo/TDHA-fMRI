@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/264124739328927271/b73431278e744ffeaa79fd668b91d365/artifacts
+end_time: 1755704643086
+entry_point_name: ''
+experiment_id: '264124739328927271'
+lifecycle_stage: active
+run_id: b73431278e744ffeaa79fd668b91d365
+run_name: OHSU-18-rois-same
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1755704642972
+status: 3
+tags: []
+user_id: camilo

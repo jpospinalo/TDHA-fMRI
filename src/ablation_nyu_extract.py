@@ -96,14 +96,13 @@ Canal : z_fisher + Difussion
 Canal : z_fisher + Spectral + Difussion
 """
 
-C = 0.4
+
+
 params={"fisher": True, "pearson": False, 
         "spearman": False, "difussion": False, 
-        "spectral": False, "ddt": False, "win_len":  40, "step": 15} 
-
+        "spectral": False, "ddt": False, "win_len":  40, "step": 15}
 
 X, y = build_features(train, labels, params=params)
-
 
 
 

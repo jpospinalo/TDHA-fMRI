@@ -1,0 +1,14 @@
+artifact_uri: mlflow-artifacts:/264124739328927271/0d9bfd26e7fc42fd92f90d02b240e8e3/artifacts
+end_time: 1755704642958
+entry_point_name: ''
+experiment_id: '264124739328927271'
+lifecycle_stage: active
+run_id: 0d9bfd26e7fc42fd92f90d02b240e8e3
+run_name: NYU-18-rois-same
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1755704642822
+status: 3
+tags: []
+user_id: camilo

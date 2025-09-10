@@ -301,7 +301,7 @@ dir_list = [
     ] 
 
 
-n_rois = 12
+n_rois = 32
 
 output_dir = f"./data/raw-bold-data/{n_rois}-rois-dataset"
 
