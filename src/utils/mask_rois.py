@@ -36,12 +36,13 @@ def mask_rois(aal_data, labels):
 
     
 rois_18_labels = [1,2,3,4,5,6,29,30,31,32,67,68,71,72,73,74,77,78]
+rois_19_labels = [77, 78, 73, 74, 71, 72, 7, 8, 59, 60, 12, 64, 31, 32, 30, 35, 36, 67]
 rois_39_labels = [3, 4, 7, 8, 11, 12, 23, 24, 27, 28, 29, 30, 31, 32, 35, 36, 37, 38, 59, 60, 61, 62, 63, 64 ,65 ,66, 77, 78, 83, 84, 85, 86, 95, 96, 99, 100, 109, 110, 111]
 rois_116_labels = df_rois_names['id'].tolist()
 
-labels = rois_39_labels  # change to rois_18_labels 
+labels = rois_19_labels  # change to rois_18_labels 
 
-n_rois = len(labels)
+n_rois = 19
 
 rois_dir = f"{n_rois}"
 if not os.path.exists(f"{out_put_dir}/{rois_dir}"):
