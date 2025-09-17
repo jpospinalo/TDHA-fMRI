@@ -294,14 +294,14 @@ print("Torch CUDA available:", torch.cuda.is_available())
 dir_list = [
     {
     "dir_name": "NYU",
-    "rois_labels": "rois_12_labels_nyu",
+    "rois_labels": "rois_19_labels_nyu",
     "single_phenotype_file": True,
     },
 
     ] 
 
 
-n_rois = 32
+n_rois = 19
 
 output_dir = f"./data/raw-bold-data/{n_rois}-rois-dataset"
 
