@@ -10,7 +10,7 @@ import mlflow
 import numpy as np
 import joblib
 
-n_rois = 18
+n_rois = 12
 def build_features(train, labels, 
                    params={"fisher": True, "pearson": False, 
                           "spearman": False, "difussion": False, 
@@ -85,7 +85,7 @@ def build_features(train, labels,
     return X, y
 
 
-_, _, train, labels, sites = load_multisite_data(n_rois=18)
+_, _, train, labels, sites = load_multisite_data(n_rois=n_rois)
 
 
 """
