@@ -4,8 +4,9 @@ import tensorflow as tf
 
 def build_model():
      model = keras.Sequential([
-            TimeDistributed(Conv2D(64, (3,3), activation='relu'), input_shape=(None, 18, 18, 1)),
-            Dropout(0.9),
+
+            TimeDistributed(Conv2D(32, (3,3), activation='relu'), input_shape=(None, 18, 18, 1)),
+            #Dropout(0.9),
           #  TimeDistributed(Conv2D(64, (3,3), activation='relu')),  
           #  Dropout(0.3),
           #  TimeDistributed(Conv2D(384, (3,3), activation='relu')),  
@@ -17,9 +18,9 @@ def build_model():
            # Dropout(0.3),
             TimeDistributed(Flatten()),
 
-    # LSTM para la secuencia de frames
-            LSTM(20, return_sequences=False),
-            Dropout(0.3),
+            LSTM(10, return_sequences=False),
+            #Dropout(0.3),
+
             Dense(1, activation='sigmoid', name="dense_output")
      ])
      
