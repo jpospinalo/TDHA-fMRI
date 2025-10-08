@@ -11,10 +11,14 @@ import numpy as np
 import joblib
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 n_rois = 39
 reduce = True
 
 
+=======
+n_rois = 12
+>>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
 =======
 n_rois = 12
 >>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
@@ -126,10 +130,13 @@ fcs_list = builder.compute_dynamic_fc(train)   # -> list[(W_i, R, R)]
 
 X, y = fcs_list, labels
 
+<<<<<<< HEAD
 
 if reduce:
     X = X[:, ::2, :, :]
 
+=======
+>>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
 print('\n---fc generation---')
         # Para TODOS los sujetos (train es lista de (R,T)):
 print("original data", np.array(train).shape)
@@ -138,7 +145,10 @@ print("BUILD", X.shape)
 print("max ", X.max(), "min", X.min())
 print("y = ", y)
 <<<<<<< HEAD
+<<<<<<< HEAD
 
+=======
+>>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
 =======
 >>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
 joblib.dump(X, f"data/fc-pearson-seq/X{n_rois}.joblib")
