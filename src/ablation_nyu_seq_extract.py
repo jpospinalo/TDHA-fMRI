@@ -10,7 +10,10 @@ import mlflow
 import numpy as np
 import joblib
 
-n_rois = 12
+n_rois = 39
+reduce = True
+
+
 def build_features(train, labels, 
                    params={"fisher": True, "pearson": False, 
                           "spearman": False, "difussion": False, 
@@ -119,6 +122,8 @@ fcs_list = builder.compute_dynamic_fc(train)   # -> list[(W_i, R, R)]
 
 X, y = fcs_list, labels
 
+if reduce:
+    X = X[:, ::2, :, :]
 print('\n---fc generation---')
         # Para TODOS los sujetos (train es lista de (R,T)):
 print("original data", np.array(train).shape)
@@ -126,5 +131,6 @@ print("original data", np.array(train).shape)
 print("BUILD", X.shape)
 print("max ", X.max(), "min", X.min())
 print("y = ", y)
+
 joblib.dump(X, f"data/fc-pearson-seq/X{n_rois}.joblib")
 joblib.dump(y, f"data/fc-pearson-seq/y{n_rois}.joblib")
