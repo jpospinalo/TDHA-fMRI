@@ -2,6 +2,19 @@ import keras
 from keras.layers import *
 import tensorflow as tf
 
+
+METRICS = [
+                      'accuracy',
+                     'precision',
+                     'recall',
+                     'auc',
+                     'true_positives',
+                     'true_negatives',
+                     'false_positives',
+                     'false_negatives'
+                ]
+
+
 def build_model():
      model = keras.Sequential([
 
