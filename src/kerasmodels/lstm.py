@@ -16,7 +16,7 @@ def build_model():
      
      model.compile(optimizer=tf.keras.optimizers.Adam(1e-4),
                 loss='binary_crossentropy',
-                metrics=[
+                  metrics=[
                       'accuracy',
                      'precision',
                      'recall',
@@ -24,8 +24,8 @@ def build_model():
                      'true_positives',
                      'true_negatives',
                      'false_positives',
-                     'false_negatives',
-                     'f1_score'
+                     'false_negatives'
                 ])
+
 
      return model
