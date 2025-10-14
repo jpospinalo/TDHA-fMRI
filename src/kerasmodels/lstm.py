@@ -25,7 +25,6 @@ def build_model():
                      'true_negatives',
                      'false_positives',
                      'false_negatives',
-                     'specificity',
                      'f1_score'
                 ])
 
