@@ -10,9 +10,9 @@ import mlflow
 import numpy as np
 import joblib
 
-n_rois = 18
+n_rois = 12
 def build_features(train, labels, 
-                   params={"fisher": True, "pearson": False, 
+                   params={"fisher": False, "pearson": True, 
                           "spearman": False, "difussion": False, 
                           "spectral": False, "ddt": False, 
                            "win_len": 40, "step": 15}):
@@ -98,7 +98,7 @@ Canal : z_fisher + Spectral + Difussion
 
 
 
-params={"fisher": True, "pearson": False, 
+params={"fisher": False, "pearson": True, 
         "spearman": False, "difussion": False, 
         "spectral": False, "ddt": False, "win_len":  40, "step": 15}
 
