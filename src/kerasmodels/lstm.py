@@ -17,16 +17,11 @@ METRICS = [
 
 def build_model(n_features):
      model = keras.Sequential([
-      Conv1D(64, kernel_size=3, activation='relu', input_shape=(52, 153)),
-      MaxPooling1D(pool_size=2),
-      Dropout(0.3),
-
-      LSTM(64, return_sequences=False),
-      Dropout(0.3),
-
-      Dense(32, activation='relu'),
-      Dense(1, activation='sigmoid', name="dense_output")
-     ])
+    TimeDistributed(Conv1D(32, 3, activation='relu'), input_shape=(None, 52, 153)),
+    TimeDistributed(Flatten()),
+    LSTM(10, return_sequences=False),
+    Dense(1, activation='sigmoid')
+])
      
      model.compile(optimizer=tf.keras.optimizers.Adam(1e-4),
                 loss='binary_crossentropy',
