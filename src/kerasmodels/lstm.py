@@ -18,7 +18,8 @@ METRICS = [
 def build_model():
      model = keras.Sequential([
 
-            TimeDistributed(Conv2D(32, (3,3), activation='relu'), input_shape=(None, 18, 18, 1)),
+            TimeDistributed(Conv1D(32, 3, activation='relu'), input_shape=(None, 153, 1)),  # antes (18,18,1)
+ 
             TimeDistributed(Flatten()),
 
             LSTM(10, return_sequences=False),
