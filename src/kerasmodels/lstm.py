@@ -15,17 +15,12 @@ METRICS = [
                 ]
 
 
-def build_model():
+def build_model(n_features):
      model = keras.Sequential([
 
-            TimeDistributed(Conv1D(32, 3, activation='relu'), input_shape=(None, 153, 1)),  # antes (18,18,1)
- 
-            TimeDistributed(Flatten()),
-
-            LSTM(10, return_sequences=False),
-
-
-            Dense(1, activation='sigmoid', name="dense_output")
+          Conv1D(16, kernel_size=3, activation='relu', input_shape=(None, n_features)),
+          LSTM(10, return_sequences=False),
+          Dense(1, activation='sigmoid', name="dense_output")
      ])
      
      model.compile(optimizer=tf.keras.optimizers.Adam(1e-4),
