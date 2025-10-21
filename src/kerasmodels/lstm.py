@@ -17,7 +17,8 @@ METRICS = [
 
 def build_model(n_features):
      model = keras.Sequential([
-    Conv1D(32, 3, activation='relu', input_shape=(13, n_features)),
+    Conv1D(16, 10, activation='relu', input_shape=(13, n_features)),
+    LSTM(20, return_sequences=False),
     Dense(1, activation='sigmoid')
 ])
      
