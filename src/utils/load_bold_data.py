@@ -10,37 +10,6 @@ def load_multisite_data(
     base_path: Optional[Union[str, Path]] = None,
     dir_list: Optional[List[Dict[str, Any]]] = None
 ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, int], List[Any], List[Any], List[int]]:
-    '''
-    dir_list = [
-        {
-        "dir_name": "NYU",
-        "single_phenotype_file": True,
-        },
-        {
-        "dir_name": "NeuroIMAGE",
-        "single_phenotype_file": True,
-        },
-        {
-        "dir_name": "KKI",
-        "single_phenotype_file": True,
-        },
-        {
-        "dir_name": "OHSU",
-        "single_phenotype_file": True,
-        },
-        {
-        "dir_name": "Peking",
-        "single_phenotype_file": False,
-        },
-        ]
-'''
-
-
-    dir_list = [
-        {"dir_name": "NYU", "single_phenotype_file": True},
-    ]
-
-
     """
     Carga datos BOLD y etiquetas de múltiples sitios desde archivos .pkl.
 
@@ -62,6 +31,15 @@ def load_multisite_data(
     train_labels : list
     train_sites : list[int]
     """
+    # dir_list completo de referencia (todos los sitios disponibles):
+    # dir_list = [
+    #     {"dir_name": "NYU", "single_phenotype_file": True},
+    #     {"dir_name": "NeuroIMAGE", "single_phenotype_file": True},
+    #     {"dir_name": "KKI", "single_phenotype_file": True},
+    #     {"dir_name": "OHSU", "single_phenotype_file": True},
+    #     {"dir_name": "Peking", "single_phenotype_file": False},
+    # ]
+
     if dir_list is None:
         raise ValueError("Se debe proporcionar una lista de sitios (dir_list).")
 

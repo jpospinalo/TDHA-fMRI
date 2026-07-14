@@ -10,20 +10,13 @@ import mlflow
 import numpy as np
 import joblib
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-n_rois = 39
-reduce = True
+n_rois = 18
+reduce = False
 
 
-=======
-n_rois = 12
->>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
-=======
-n_rois = 12
->>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
+
 def build_features(train, labels, 
-                   params={"fisher": True, "pearson": False, 
+                   params={"fisher": False, "pearson": True, 
                           "spearman": False, "difussion": False, 
                           "spectral": False, "ddt": False, 
                            "win_len": 40, "step": 15}):
@@ -96,60 +89,63 @@ def build_features(train, labels,
     return X, y
 
 
-_, _, train, labels, sites = load_multisite_data(n_rois=n_rois)
-
+dir_list = [
+    {"dir_name": "NYU", "single_phenotype_file": True},
+    {"dir_name": "NeuroIMAGE", "single_phenotype_file": True},
+    {"dir_name": "KKI", "single_phenotype_file": True},
+    {"dir_name": "OHSU", "single_phenotype_file": True},
+    {"dir_name": "Peking", "single_phenotype_file": False},
+]
 
 """
 Canal : z_fisher
 Canal : z_fisher + spearman
 Canal : z_fisher + Spectral
-Canal : z_fisher + Difussion
+Canal : z_fisher + Difussi116on
 Canal : z_fisher + Spectral + Difussion
 """
 
 C = 0.4
-params={"fisher": True, "pearson": False, 
-        "spearman": False, "difussion": False, 
+params={"fisher": True, "pearson": False,
+        "spearman": False, "difussion": False,
         "spectral": False, "ddt": False, "win_len":  70, "step": 2} # 40 15
 
 
+for site in dir_list:
+    site_name = site["dir_name"]
+    print(f"\n=== Sitio: {site_name} ===")
 
+    try:
+        _, site2idx, train, labels, sites = load_multisite_data(
+            n_rois=n_rois, dir_list=[site]
+        )
 
-
-builder = DynamicFcBuilder(
+        builder = DynamicFcBuilder(
             win_len=params["win_len"],
             step=params["step"],
             norm="zscore",      # "robust" si sospechas outliers
             ddof=0,
             handle_nans="impute",  # usa "impute" o "none"; None no es válido
         )
-        
-print('\n---fc generation---')
+
+        print('\n---fc generation---')
         # Para TODOS los sujetos (train es lista de (R,T)):
-fcs_list = builder.compute_dynamic_fc(train)   # -> list[(W_i, R, R)]
+        fcs_list = builder.compute_dynamic_fc(train)   # -> list[(W_i, R, R)]
 
-X, y = fcs_list, labels
+        X, y = fcs_list, labels
 
-<<<<<<< HEAD
+        if reduce:
+            X = X[:, ::2, :, :]
 
-if reduce:
-    X = X[:, ::2, :, :]
+        print("original data", np.array(train).shape)
 
-=======
->>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
-print('\n---fc generation---')
-        # Para TODOS los sujetos (train es lista de (R,T)):
-print("original data", np.array(train).shape)
+        print("BUILD", X.shape)
+        print("max ", X.max(), "min", X.min())
+        print("y = ", y)
+        print("SITES", sites)
 
-print("BUILD", X.shape)
-print("max ", X.max(), "min", X.min())
-print("y = ", y)
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-=======
->>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
-=======
->>>>>>> 038ffae15f7cdcd1fb669f9e265ede75227a9ea3
-joblib.dump(X, f"data/fc-pearson-seq/X{n_rois}.joblib")
-joblib.dump(y, f"data/fc-pearson-seq/y{n_rois}.joblib")
+        joblib.dump(X, f"data/fc-pearson-seq/{site_name}_X{n_rois}.joblib")
+        joblib.dump(y, f"data/fc-pearson-seq/{site_name}_y{n_rois}.joblib")
+    except Exception as e:
+        print(f"!!! Sitio {site_name} omitido por error: {e}")
+        continue
