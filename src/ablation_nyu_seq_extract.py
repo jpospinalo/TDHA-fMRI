@@ -14,7 +14,6 @@ n_rois = 18
 reduce = False
 
 
-
 def build_features(train, labels, 
                    params={"fisher": False, "pearson": True, 
                           "spearman": False, "difussion": False, 
