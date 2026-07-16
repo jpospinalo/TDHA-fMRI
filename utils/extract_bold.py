@@ -292,16 +292,15 @@ print("Torch CUDA available:", torch.cuda.is_available())
 
 
 dir_list = [
-    {
-    "dir_name": "NYU",
-    "rois_labels": "rois_19_labels_nyu",
-    "single_phenotype_file": True,
-    },
+         {"dir_name": "NYU", "rois_labels": "rois_12_labels_nyu", "single_phenotype_file": True},
+         {"dir_name": "NeuroIMAGE", "rois_labels": "rois_12_labels_nyu", "single_phenotype_file": True},
+         #{"dir_name": "KKI", "rois_labels": "rois_12_labels_nyu", "single_phenotype_file": True},
+         {"dir_name": "OHSU", "rois_labels": "rois_12_labels_nyu", "single_phenotype_file": True},
+         {"dir_name": "Peking", "rois_labels": "rois_12_labels_nyu", "single_phenotype_file": False},
+     ]
 
-    ] 
 
-
-n_rois = 19
+n_rois = 12
 
 output_dir = f"./data/raw-bold-data/{n_rois}-rois-dataset"
 

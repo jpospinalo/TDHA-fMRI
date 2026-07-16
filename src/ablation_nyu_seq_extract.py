@@ -10,7 +10,7 @@ import mlflow
 import numpy as np
 import joblib
 
-n_rois = 18
+n_rois = 12
 reduce = False
 
 
